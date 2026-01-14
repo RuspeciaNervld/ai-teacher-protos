@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package ai_teacher;
+
+// Agent 服务 - 提供流式 AI 响应
+service AgentService {
+  // 流式响应 - 接收用户输入，返回流式文本响应
+  rpc StreamResponse(StreamRequest) returns (stream StreamResponse);
+}
+
+// 流式请求消息
+message StreamRequest {
+  string user_input = 1;        // 用户输入文本
+  string session_id = 2;        // 会话 ID（用于保持上下文）
+  string profile_id = 3;        // 用户配置 ID
+}
+
+// 流式响应消息
+message StreamResponse {
+  string text_chunk = 1;        // 文本片段
+}
